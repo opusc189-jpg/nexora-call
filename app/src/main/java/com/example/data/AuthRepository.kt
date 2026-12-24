@@ -56,7 +56,7 @@ class AuthRepository(
         }
         val activity = context.findActivity() ?: return Result.success(null)
         val clientId = runCatching { context.getString(R.string.default_web_client_id) }
-            .getOrNull() ?: return Result.success(null)
+            .getOrNull()?.takeIf { it.isNotBlank() } ?: return Result.success(null)
         val credentialManager = CredentialManager.create(context)
         val googleIdOption = GetGoogleIdOption.Builder()
             .setFilterByAuthorizedAccounts(true)
@@ -87,9 +87,10 @@ class AuthRepository(
         val activity = context.findActivity()
             ?: return Result.failure(IllegalStateException("Unable to launch Google Sign-In without an Activity context."))
         val clientId = runCatching { context.getString(R.string.default_web_client_id) }
-            .getOrElse {
-                return Result.failure(IllegalStateException("Google Sign-In configuration missing: default_web_client_id not found."))
-            }
+            .getOrNull()?.takeIf { it.isNotBlank() }
+            ?: return Result.failure(
+                IllegalStateException("Google Sign-In configuration missing: add google-services.json (with SHA-1 registered) to enable sign-in.")
+            )
         val credentialManager = CredentialManager.create(context)
         val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
         val request = GetCredentialRequest.Builder()

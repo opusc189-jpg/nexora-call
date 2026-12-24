@@ -1,0 +1,6 @@
+{
+  "name": "Nexora Call",
+  "description": "Real-time messaging, voice calling, and video calling with Google Sign-In, Cloud Firestore, WebRTC, and full privacy controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
